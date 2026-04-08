@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diseñá tu sofá a medida | Sufa Muebles</title>
+  <meta name="description" content="Sofás y sillones a medida con fabricación propia. Elegí telas, medidas y diseño. Asesoramiento personalizado. Sufa Muebles, Buenos Aires.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--negro:#1A1A1A;--gris-oscuro:#3D3D3D;--gris-calido:#6B6560;--lino:#C4BAB0;--arena:#D9CFC5;--crema:#F0EBE5;--blanco:#F7F4F0;--acento:#8B7355;--verde-wa:#25D366}
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:'Sora',sans-serif;background:var(--blanco);color:var(--negro);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    img{max-width:100%;height:auto;display:block}
+    a{text-decoration:none;color:inherit}
+    .section-padding{padding:7rem 2rem}
+    .container{max-width:1100px;margin:0 auto}
+    .navbar{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2.5rem;display:flex;justify-content:space-between;align-items:center;transition:all .4s ease}
+    .navbar.scrolled{background:rgba(247,244,240,0.95);backdrop-filter:blur(14px);border-bottom:1px solid rgba(196,186,176,0.2);padding:.8rem 2.5rem}
+    .nav-logo{display:flex;align-items:center;gap:.7rem}
+    .nav-logo-circle{width:38px;height:38px;border-radius:50%;background:var(--blanco);display:flex;align-items:center;justify-content:center;transition:background .3s}
+    .navbar.scrolled .nav-logo-circle{background:var(--negro)}
+    .nav-logo-circle span{color:var(--negro);font-size:.7rem;font-weight:600;letter-spacing:1.5px;transition:color .3s}
+    .navbar.scrolled .nav-logo-circle span{color:var(--blanco)}
+    .nav-brand{font-family:'Lora',serif;font-size:1.1rem;font-weight:600;color:var(--blanco);transition:color .3s}
+    .navbar.scrolled .nav-brand{color:var(--negro)}
+    .nav-cta{padding:.65rem 1.8rem;background:rgba(255,255,255,0.15);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.3);color:var(--blanco);font-family:'Sora',sans-serif;font-size:.82rem;font-weight:500;transition:all .3s}
+    .navbar.scrolled .nav-cta{background:var(--negro);color:var(--blanco);border-color:var(--negro)}
+    .hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+    .hero-bg{position:absolute;inset:0}
+    .hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.05)}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,26,26,0.3),rgba(26,26,26,0.55),rgba(26,26,26,0.75));z-index:1}
+    .hero-content{position:relative;z-index:2;padding:2rem;max-width:700px}
+    .hero-badge{display:inline-block;padding:.4rem 1.2rem;border:1px solid rgba(255,255,255,0.3);font-size:.7rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.8);margin-bottom:2rem;animation:fadeUp .8s ease-out .2s both}
+    .hero h1{font-family:'Lora',serif;font-size:clamp(2.6rem,5.5vw,4.2rem);font-weight:600;color:var(--blanco);line-height:1.1;margin-bottom:1.5rem;animation:fadeUp .8s ease-out .4s both}
+    .hero h1 em{font-style:italic;color:var(--arena)}
+    .hero-text{font-size:clamp(1rem,2vw,1.15rem);color:rgba(255,255,255,0.75);max-width:480px;margin:0 auto 2.5rem;font-weight:300;animation:fadeUp .8s ease-out .6s both}
+    .hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp .8s ease-out .8s both}
+    .btn-primary{padding:1rem 2.5rem;background:var(--blanco);color:var(--negro);font-family:'Sora',sans-serif;font-size:.92rem;font-weight:500;border:none;cursor:pointer;transition:all .35s;display:inline-block}
+    .btn-primary:hover{background:var(--crema);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,0.2)}
+    .btn-secondary{padding:1rem 2.5rem;background:transparent;color:var(--blanco);font-family:'Sora',sans-serif;font-size:.92rem;font-weight:500;border:1px solid rgba(255,255,255,0.4);cursor:pointer;transition:all .35s;display:inline-block}
+    .hero-stats{display:flex;gap:3rem;justify-content:center;margin-top:3.5rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.15);animation:fadeUp .8s ease-out 1s both}
+    .hero-stat strong{display:block;font-family:'Lora',serif;font-size:1.8rem;font-weight:600;color:var(--blanco)}
+    .hero-stat span{font-size:.72rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1.5px}
+    .hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:2;width:24px;height:40px;border:2px solid rgba(255,255,255,0.3);border-radius:12px;display:flex;justify-content:center;animation:fadeUp .8s ease-out 1.2s both}
+    .hero-scroll::after{content:'';width:4px;height:8px;background:rgba(255,255,255,0.6);border-radius:2px;margin-top:6px;animation:scrollDot 1.8s ease-in-out infinite}
+    @keyframes scrollDot{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(12px);opacity:.3}}
+    .trust-bar{background:var(--negro);padding:1rem 0;overflow:hidden;white-space:nowrap}
+    .trust-bar-inner{display:inline-flex;animation:marquee 28s linear infinite}
+    .trust-item{display:inline-flex;align-items:center;gap:.5rem;margin-right:2.5rem;color:var(--lino);font-size:.8rem;font-weight:300}
+    .trust-item .dot{width:4px;height:4px;background:var(--acento);border-radius:50%}
+    @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+    .section-header{text-align:center;margin-bottom:4rem}
+    .section-label{display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gris-calido);margin-bottom:.8rem}
+    .section-header h2{font-family:'Lora',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:600;max-width:550px;margin:0 auto;line-height:1.2}
+    .beneficios{background:var(--crema)}
+    .beneficios-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+    .beneficio-card{background:var(--blanco);padding:2.5rem 2rem;border:1px solid rgba(196,186,176,0.3);position:relative;overflow:hidden;transition:all .45s}
+    .beneficio-card::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--acento);transform:scaleX(0);transform-origin:left;transition:transform .45s}
+    .beneficio-card:hover{transform:translateY(-8px);box-shadow:0 20px 60px rgba(107,101,96,0.1)}
+    .beneficio-card:hover::after{transform:scaleX(1)}
+    .beneficio-icon{width:48px;height:48px;background:var(--crema);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:1.4rem}
+    .beneficio-card h3{font-family:'Lora',serif;font-size:1.1rem;margin-bottom:.6rem}
+    .beneficio-card p{font-size:.88rem;color:var(--gris-calido);line-height:1.6;font-weight:300}
+    .galeria{background:var(--negro);color:var(--blanco)}
+    .galeria .section-header h2{color:var(--blanco)}
+    .galeria .section-label{color:var(--gris-calido)}
+    .galeria-grid{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:260px 260px;gap:.8rem}
+    .galeria-item{overflow:hidden;position:relative}
+    .galeria-item img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+    .galeria-item:hover img{transform:scale(1.06)}
+    .galeria-item:nth-child(1){grid-row:1/3}
+    .galeria-caption{position:absolute;bottom:0;left:0;right:0;padding:2.5rem 1.5rem 1rem;background:linear-gradient(transparent,rgba(26,26,26,0.8));color:var(--blanco);font-family:'Lora',serif;font-size:.9rem;font-style:italic;opacity:0;transition:all .4s}
+    .galeria-item:hover .galeria-caption{opacity:1}
+    .diferencial{background:var(--blanco)}
+    .diferencial-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+    .diferencial h2{font-family:'Lora',serif;font-size:clamp(1.8rem,3vw,2.4rem);font-weight:600;margin-bottom:1.2rem;line-height:1.2}
+    .diferencial-text{font-size:.95rem;color:var(--gris-calido);margin-bottom:2rem;line-height:1.7;font-weight:300}
+    .diferencial-list{list-style:none;display:flex;flex-direction:column;gap:1rem}
+    .diferencial-list li{display:flex;align-items:flex-start;gap:.8rem;font-size:.9rem;color:var(--gris-oscuro);font-weight:300}
+    .diferencial-list .check{width:22px;height:22px;min-width:22px;background:var(--crema);border:1px solid var(--arena);display:flex;align-items:center;justify-content:center;font-size:.65rem;color:var(--acento)}
+    .diferencial-image img{width:100%;height:520px;object-fit:cover}
+    .testimonios{background:var(--crema)}
+    .testimonios-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+    .testimonio-card{background:var(--blanco);padding:2.5rem 2rem;border:1px solid rgba(196,186,176,0.2);transition:all .4s}
+    .testimonio-card:hover{transform:translateY(-4px);box-shadow:0 16px 50px rgba(107,101,96,0.08)}
+    .testimonio-stars{color:var(--acento);font-size:.8rem;letter-spacing:2px;margin-bottom:1rem}
+    .testimonio-card blockquote{font-family:'Lora',serif;font-size:.95rem;font-style:italic;color:var(--gris-oscuro);line-height:1.7;margin-bottom:1.5rem}
+    .testimonio-author{display:flex;align-items:center;gap:.8rem}
+    .testimonio-avatar{width:40px;height:40px;background:var(--arena);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-size:.95rem;font-weight:600}
+    .testimonio-name{font-weight:600;font-size:.85rem}
+    .testimonio-detail{font-size:.72rem;color:var(--gris-calido)}
+    .proceso{background:var(--blanco)}
+    .proceso-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;position:relative}
+    .proceso-grid::before{content:'';position:absolute;top:32px;left:12.5%;right:12.5%;height:1px;background:var(--arena)}
+    .proceso-step{text-align:center;position:relative;z-index:1}
+    .proceso-number{width:64px;height:64px;background:var(--negro);color:var(--blanco);display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-size:1.3rem;font-weight:600;margin:0 auto 1.5rem;transition:all .35s}
+    .proceso-step:hover .proceso-number{background:var(--acento)}
+    .proceso-step h3{font-family:'Lora',serif;font-size:1rem;margin-bottom:.4rem}
+    .proceso-step p{font-size:.82rem;color:var(--gris-calido);font-weight:300}
+    .cta-banner{background:var(--negro);padding:5.5rem 2rem;text-align:center;position:relative;overflow:hidden}
+    .cta-banner h2{font-family:'Lora',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);color:var(--blanco);margin-bottom:1rem}
+    .cta-banner p{color:var(--lino);font-size:1rem;max-width:460px;margin:0 auto 2.5rem;font-weight:300}
+    .btn-primary-light{padding:1rem 2.8rem;background:var(--blanco);color:var(--negro);font-family:'Sora',sans-serif;font-size:.95rem;font-weight:500;border:none;cursor:pointer;transition:all .35s;display:inline-block}
+    .btn-primary-light:hover{background:var(--crema);transform:translateY(-3px)}
+    .formulario-section{background:linear-gradient(170deg,var(--crema),var(--arena) 40%,var(--crema))}
+    .formulario-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+    .formulario-info h2{font-family:'Lora',serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:600;margin-bottom:1rem}
+    .formulario-info>p{color:var(--gris-calido);margin-bottom:2rem;line-height:1.7;font-weight:300}
+    .info-items{display:flex;flex-direction:column;gap:1.4rem}
+    .info-item{display:flex;gap:1rem;align-items:flex-start}
+    .info-icon{width:42px;height:42px;min-width:42px;background:var(--blanco);border:1px solid var(--arena);display:flex;align-items:center;justify-content:center;font-size:1rem}
+    .info-item h4{font-size:.88rem;font-weight:600}
+    .info-item p{font-size:.8rem;color:var(--gris-calido);font-weight:300}
+    .formulario-container{background:var(--blanco);padding:2.8rem 2.5rem;border:1px solid var(--lino);box-shadow:0 30px 80px rgba(107,101,96,0.12)}
+    .form-header{text-align:center;margin-bottom:1.8rem}
+    .form-header h3{font-family:'Lora',serif;font-size:1.3rem;margin-bottom:.3rem}
+    .form-header p{color:var(--gris-calido);font-size:.85rem;font-weight:300}
+    .progress-bar{display:flex;gap:3px;margin-bottom:2rem}
+    .progress-dot{flex:1;height:3px;background:var(--arena);transition:background .4s}
+    .progress-dot.active{background:var(--negro)}
+    .form-step{display:none;animation:fadeIn .3s ease}
+    .form-step.active{display:block}
+    .step-ind{font-size:.65rem;color:var(--lino);text-transform:uppercase;letter-spacing:2.5px;margin-bottom:.6rem;font-weight:500}
+    .step-desc{font-size:.8rem;color:var(--gris-calido);margin-bottom:1.2rem;font-weight:300;line-height:1.5}
+    .step-desc strong{font-weight:600;color:var(--negro)}
+    .form-step>h3{font-family:'Lora',serif;font-size:1.15rem;margin-bottom:.4rem;font-weight:600}
+    .form-input{width:100%;padding:.9rem 1rem;border:1.5px solid var(--arena);background:var(--blanco);font-family:'Sora',sans-serif;font-size:.9rem;color:var(--negro);transition:border-color .3s;outline:none;margin-bottom:.7rem}
+    .form-input:focus{border-color:var(--acento)}
+    .form-input::placeholder{color:var(--lino)}
+    .input-hint{font-size:.72rem;color:var(--lino);font-weight:300}
+    .options-grid{display:flex;flex-direction:column;gap:.5rem}
+    .option-btn{display:block;width:100%;padding:.85rem 1rem;background:var(--blanco);border:1.5px solid var(--arena);font-family:'Sora',sans-serif;font-size:.85rem;color:var(--gris-oscuro);cursor:pointer;text-align:left;transition:all .2s}
+    .option-btn:hover{border-color:var(--acento);background:var(--crema)}
+    .option-btn.selected{border-color:var(--negro);background:var(--negro);color:var(--blanco)}
+    .option-label{font-weight:500;display:block}
+    .design-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;max-height:420px;overflow-y:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:var(--arena) transparent}
+    .design-grid::-webkit-scrollbar{width:4px}
+    .design-grid::-webkit-scrollbar-thumb{background:var(--arena);border-radius:2px}
+    .design-card{border:1.5px solid var(--arena);cursor:pointer;transition:all .25s;overflow:hidden;background:var(--blanco)}
+    .design-card:hover{border-color:var(--gris-calido);transform:translateY(-2px);box-shadow:0 6px 20px rgba(107,101,96,0.08)}
+    .design-card.selected{border-color:var(--negro);box-shadow:0 4px 16px rgba(26,26,26,0.1)}
+    .design-card.selected .design-info{background:var(--negro);color:var(--blanco)}
+    .design-card img{width:100%;height:65px;object-fit:cover}
+    .design-info{padding:6px 8px;text-align:center;transition:all .25s}
+    .design-info h4{font-family:'Lora',serif;font-size:.82rem;font-style:italic;font-weight:600}
+    .design-card.no-photo{display:flex;align-items:center;justify-content:center;min-height:100px;text-align:center;padding:12px}
+    .design-card.no-photo .design-info{background:none;padding:0}
+    .presupuesto-box{background:var(--crema);border:1px solid var(--arena);padding:1.2rem;margin-bottom:1rem;text-align:center}
+    .presupuesto-box .monto{font-family:'Lora',serif;font-size:1.5rem;font-weight:600;color:var(--negro)}
+    .presupuesto-box p{font-size:.78rem;color:var(--gris-calido);font-weight:300;margin-top:.3rem}
+    .form-nav{display:flex;justify-content:space-between;margin-top:1.6rem;gap:.7rem}
+    .btn-back{padding:.75rem 1.4rem;background:transparent;border:1.5px solid var(--arena);font-family:'Sora',sans-serif;font-size:.85rem;color:var(--gris-calido);cursor:pointer;transition:all .3s}
+    .btn-next,.btn-submit{padding:.75rem 1.6rem;background:var(--negro);border:none;font-family:'Sora',sans-serif;font-size:.85rem;font-weight:500;color:var(--blanco);cursor:pointer;transition:all .3s}
+    .btn-next{margin-left:auto}
+    .btn-submit{width:100%;padding:.9rem}
+    .btn-next:hover,.btn-submit:hover{background:var(--acento)}
+    .btn-next:disabled,.btn-submit:disabled{background:var(--lino);cursor:not-allowed}
+    .resultado{display:none;text-align:center;padding:1.5rem 0;animation:fadeIn .5s}
+    .resultado.active{display:block}
+    .resultado-icon{font-size:2.2rem;margin-bottom:1rem}
+    .resultado h3{font-family:'Lora',serif;font-size:1.3rem;margin-bottom:.6rem}
+    .resultado p{color:var(--gris-calido);margin-bottom:1.5rem;font-size:.88rem;line-height:1.6;font-weight:300}
+    .btn-whatsapp{display:inline-flex;align-items:center;gap:.6rem;background:var(--verde-wa);color:white;padding:.9rem 2rem;font-family:'Sora',sans-serif;font-size:.9rem;font-weight:500;transition:all .35s;border:none;cursor:pointer;width:100%;justify-content:center;text-decoration:none}
+    .btn-whatsapp:hover{background:#1fb855;transform:translateY(-2px)}
+    .btn-whatsapp svg{width:18px;height:18px}
+    .btn-tienda{display:block;width:100%;padding:.8rem;background:var(--blanco);border:1.5px solid var(--negro);font-family:'Sora',sans-serif;font-size:.85rem;font-weight:500;color:var(--negro);text-align:center;margin-top:.6rem;transition:all .3s;text-decoration:none}
+    .btn-tienda:hover{background:var(--negro);color:var(--blanco)}
+    .resultado-links{margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--arena);display:flex;gap:1rem;justify-content:center}
+    .resultado-links a{font-size:.75rem;color:var(--acento);font-weight:500}
+    .loading-spinner{display:none;width:28px;height:28px;border:3px solid var(--arena);border-top-color:var(--negro);border-radius:50%;animation:spin .7s linear infinite;margin:1.5rem auto}
+    .faq{background:var(--blanco)}
+    .faq-list{max-width:700px;margin:0 auto}
+    .faq-item{border-bottom:1px solid var(--arena)}
+    .faq-question{width:100%;padding:1.4rem 0;background:none;border:none;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:'Lora',serif;font-size:1rem;font-weight:600;color:var(--negro);gap:1rem;transition:color .3s}
+    .faq-question:hover{color:var(--acento)}
+    .faq-question .plus{font-family:'Sora',sans-serif;font-size:1.3rem;font-weight:300;color:var(--gris-calido);transition:transform .3s}
+    .faq-item.open .plus{transform:rotate(45deg)}
+    .faq-answer{max-height:0;overflow:hidden;transition:max-height .35s ease}
+    .faq-item.open .faq-answer{max-height:200px;padding-bottom:1.4rem}
+    .faq-answer p{font-size:.88rem;color:var(--gris-calido);line-height:1.7;font-weight:300}
+    footer{background:var(--negro);padding:4rem 2rem 2rem}
+    .footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem}
+    .footer-brand p{color:var(--gris-calido);font-size:.82rem;line-height:1.6;max-width:280px;margin-top:1rem;font-weight:300}
+    .footer-col h4{color:var(--lino);font-size:.7rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:1.2rem}
+    .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+    .footer-col ul li a{color:var(--gris-calido);font-size:.82rem;transition:color .3s;font-weight:300}
+    .footer-col ul li a:hover{color:var(--blanco)}
+    .footer-bottom{max-width:1100px;margin:2.5rem auto 0;padding-top:1.5rem;border-top:1px solid rgba(107,101,96,0.2);text-align:center}
+    .footer-bottom p{color:var(--gris-calido);font-size:.75rem;font-weight:300}
+    .btn-outline{padding:.9rem 2rem;border:1.5px solid var(--negro);color:var(--negro);font-family:'Sora',sans-serif;font-size:.85rem;font-weight:500;display:inline-block;transition:all .3s}
+    .btn-outline:hover{background:var(--negro);color:var(--blanco)}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .sr{opacity:0;transform:translateY(35px);transition:all .7s cubic-bezier(.25,.46,.45,.94)}
+    .sr.visible{opacity:1;transform:translateY(0)}
+    .sr-delay-1{transition-delay:.1s}.sr-delay-2{transition-delay:.2s}.sr-delay-3{transition-delay:.3s}.sr-delay-4{transition-delay:.4s}
+    @media(max-width:968px){
+      .hero-stats{gap:2rem}.beneficios-grid,.testimonios-grid{grid-template-columns:1fr}
+      .galeria-grid{grid-template-columns:1fr;grid-template-rows:auto}.galeria-item:nth-child(1){grid-row:auto}.galeria-item{height:280px}
+      .diferencial-grid{grid-template-columns:1fr;gap:2.5rem}.diferencial-image img{height:350px}
+      .proceso-grid{grid-template-columns:1fr 1fr}.proceso-grid::before{display:none}
+      .formulario-wrapper{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr}
+      .design-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:600px){
+      .section-padding{padding:4.5rem 1.5rem}.hero-stats{flex-direction:column;gap:1rem;align-items:center}
+      .proceso-grid{grid-template-columns:1fr}.formulario-container{padding:2rem 1.5rem}
+      .form-nav{flex-direction:column}.btn-next{margin-left:0;width:100%;text-align:center}
+      .nav-brand{display:none}.navbar{padding:1rem 1.5rem}
+    }
+
+    /* ═══ DRAFTLY HERO + TRUST + BENEFITS (scoped with .dfy) ═══ */
+    #bgWrap{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;background:#1A1A1A;overflow:hidden}
+    #bgCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+    #hero-trigger{height:200vh;position:relative;z-index:5}
+    .dfy-hero-fixed{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:100px;color:var(--blanco);z-index:10}
+    .dfy-hero-gradient{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.4) 0%,rgba(0,0,0,0.1) 50%,rgba(0,0,0,0.7) 100%);z-index:-1}
+    .dfy-label{font-family:'Sora',sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--blanco);opacity:.85;margin-bottom:1.5rem;display:block}
+    .dfy-headline{font-family:'Lora',serif;font-size:clamp(3rem,7vw,6rem);font-weight:500;line-height:1.1;max-width:1000px;margin:0 auto 24px;color:var(--blanco);padding:0 2rem}
+    .dfy-headline .italic{font-style:italic}
+    .dfy-hero-sub{font-family:'Sora',sans-serif;font-size:1.1rem;max-width:600px;margin:0 auto 40px;opacity:.9;color:var(--blanco);padding:0 2rem;font-weight:300;line-height:1.6}
+    .dfy-btn-primary{background:var(--blanco);color:var(--negro);padding:18px 42px;text-transform:uppercase;font-weight:600;letter-spacing:.2em;text-decoration:none;font-size:.78rem;border:none;cursor:pointer;display:inline-block;transition:all .4s cubic-bezier(.16,1,.3,1);font-family:'Sora',sans-serif}
+    .dfy-btn-primary:hover{background:var(--crema);transform:translateY(-2px);box-shadow:0 16px 50px rgba(0,0,0,0.2)}
+    .dfy-hero-stats{position:absolute;bottom:60px;left:0;width:100%;display:flex;justify-content:center;gap:80px;flex-wrap:wrap;padding:0 2rem}
+    .dfy-stat{display:flex;flex-direction:column;gap:8px;color:var(--blanco)}
+    .dfy-stat-val{font-family:'Lora',serif;font-size:1.8rem;font-weight:500}
+    .dfy-stat-lbl{font-size:.65rem;text-transform:uppercase;letter-spacing:.2em;opacity:.7;font-family:'Sora',sans-serif}
+
+    /* Draftly Trust Bar */
+    .dfy-trust-bar{background:var(--negro);color:var(--blanco);padding:20px 0;overflow:hidden;white-space:nowrap;position:relative;z-index:20}
+    .dfy-marquee{display:inline-block;animation:dfy-marquee 30s linear infinite}
+    .dfy-marquee span{font-family:'Sora',sans-serif;font-size:.7rem;text-transform:uppercase;letter-spacing:.3em;margin:0 40px}
+    @keyframes dfy-marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+    /* Draftly Benefits section */
+    .dfy-benefits{padding:120px 5vw;background:var(--crema);position:relative;z-index:20}
+    .dfy-benefits-inner{max-width:1200px;margin:0 auto}
+    .dfy-benefits .dfy-label-dark{display:block;font-family:'Sora',sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gris-calido);margin-bottom:1rem}
+    .dfy-benefits h2{font-family:'Lora',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:500;line-height:1.1;margin-bottom:1.5rem;color:var(--negro)}
+    .dfy-benefits>.dfy-benefits-inner>.dfy-intro p{max-width:500px;font-family:'Sora',sans-serif;font-weight:300;color:var(--gris-calido);line-height:1.6}
+    .dfy-benefits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:60px}
+    .dfy-benefit-card{border:1px solid rgba(139,115,85,0.2);padding:50px 40px;transition:all .8s cubic-bezier(.16,1,.3,1);background:transparent}
+    .dfy-benefit-card:hover{border-color:var(--acento);background:var(--blanco);transform:translateY(-5px)}
+    .dfy-benefit-icon{width:32px;height:32px;color:var(--acento);margin-bottom:24px;stroke-width:1.2;fill:none;stroke:currentColor}
+    .dfy-benefit-card h3{font-family:'Lora',serif;font-size:1.4rem;font-weight:500;margin-bottom:12px;color:var(--negro)}
+    .dfy-benefit-card p{font-family:'Sora',sans-serif;font-size:.9rem;color:var(--gris-calido);line-height:1.6;font-weight:300}
+
+    /* Reveal animations for draftly sections */
+    .dfy-reveal{opacity:0;transform:translateY(30px);transition:1s cubic-bezier(.16,1,.3,1)}
+    .dfy-reveal.is-visible{opacity:1;transform:translateY(0)}
+
+    /* Make the rest of the page scroll properly over the fixed bg */
+    .galeria,.diferencial,.testimonios,.proceso,.cta-banner,.formulario-section,.faq,footer{position:relative;z-index:20;background-clip:padding-box}
+
+    @media(max-width:1024px){
+      .dfy-benefits-grid{grid-template-columns:1fr}
+      .dfy-hero-stats{gap:30px;bottom:30px}
+    }
+
+
+    /* ═══ EFFECT 1: DIFERENCIAL ZOOM + TEXT REVEAL ═══ */
+    .diferencial-image{overflow:hidden}
+    .diferencial-image img{transform:scale(1.25);transition:transform 1.8s cubic-bezier(.16,1,.3,1)}
+    .diferencial-image.is-visible img{transform:scale(1)}
+    .diferencial-list li{opacity:0;transform:translateX(-15px);transition:all .7s cubic-bezier(.16,1,.3,1)}
+    .diferencial-list.is-visible li{opacity:1;transform:translateX(0)}
+    .diferencial-list.is-visible li:nth-child(1){transition-delay:.1s}
+    .diferencial-list.is-visible li:nth-child(2){transition-delay:.2s}
+    .diferencial-list.is-visible li:nth-child(3){transition-delay:.3s}
+    .diferencial-list.is-visible li:nth-child(4){transition-delay:.4s}
+    .diferencial-list.is-visible li:nth-child(5){transition-delay:.5s}
+    .diferencial-list.is-visible li:nth-child(6){transition-delay:.6s}
+
+    /* ═══ EFFECT 2: PROCESS NUMBERS WITH SVG TRACING ═══ */
+    .proceso-grid{position:relative}
+    .proceso-line-svg{position:absolute;top:32px;left:0;width:100%;height:2px;pointer-events:none;z-index:0}
+    .proceso-line-svg line{stroke:var(--arena);stroke-width:1;stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset 2s cubic-bezier(.16,1,.3,1)}
+    .proceso-grid.is-visible .proceso-line-svg line{stroke-dashoffset:0}
+    .proceso-step{position:relative;z-index:1}
+    .proceso-number{position:relative;overflow:visible}
+    .proceso-number svg{position:absolute;top:-3px;left:-3px;width:calc(100% + 6px);height:calc(100% + 6px);pointer-events:none}
+    .proceso-number svg circle{fill:none;stroke:var(--acento);stroke-width:1.5;stroke-dasharray:220;stroke-dashoffset:220;transition:stroke-dashoffset 1.2s cubic-bezier(.16,1,.3,1);transform:rotate(-90deg);transform-origin:center}
+    .proceso-step.is-visible .proceso-number svg circle{stroke-dashoffset:0}
+    .proceso-step.is-visible:nth-child(1) .proceso-number svg circle{transition-delay:.2s}
+    .proceso-step.is-visible:nth-child(2) .proceso-number svg circle{transition-delay:.5s}
+    .proceso-step.is-visible:nth-child(3) .proceso-number svg circle{transition-delay:.8s}
+    .proceso-step.is-visible:nth-child(4) .proceso-number svg circle{transition-delay:1.1s}
+
+    /* ═══ EFFECT 3: 3D TILT ON BENEFIT CARDS ═══ */
+    .dfy-benefit-card{transform-style:preserve-3d;transition:transform .25s ease-out,border-color .8s,background .8s;will-change:transform}
+    .dfy-benefit-card:hover{border-color:var(--acento);background:var(--blanco)}
+    .dfy-benefit-card *{transform-style:preserve-3d}
+    .dfy-benefit-icon,.dfy-benefit-card h3,.dfy-benefit-card p{transform:translateZ(20px);transition:transform .3s}
+
+
+    .proceso-grid::before{display:none !important}
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar"><div class="nav-logo"><div class="nav-logo-circle"><span>sufa</span></div><span class="nav-brand">Sufa Muebles</span></div><a href="#formulario" class="nav-cta">Asesoramiento gratuito</a></nav>
+
+<!-- BACKGROUND CANVAS (scroll-sync video frames - Draftly) -->
+<div id="bgWrap"><canvas id="bgCanvas"></canvas></div>
+
+<!-- HERO scroll-sync -->
+<div id="hero-trigger">
+  <div class="dfy-hero-fixed" id="heroOverlay">
+    <div class="dfy-hero-gradient"></div>
+    <span class="dfy-label">Fabricación propia · Buenos Aires</span>
+    <h1 class="dfy-headline" id="heroHeadline">Tu sofá, diseñado <span class="italic">exactamente</span> como lo imaginás</h1>
+    <p class="dfy-hero-sub">Elegí medidas, telas y firmeza. Lo fabricamos a medida y te lo llevamos a tu casa.</p>
+    <a href="#formulario" class="dfy-btn-primary">Quiero asesoramiento</a>
+    <div class="dfy-hero-stats">
+      <div class="dfy-stat">
+        <span class="dfy-stat-val">+500</span>
+        <span class="dfy-stat-lbl">Sofás entregados</span>
+      </div>
+      <div class="dfy-stat">
+        <span class="dfy-stat-val">+30</span>
+        <span class="dfy-stat-lbl">Telas</span>
+      </div>
+      <div class="dfy-stat">
+        <span class="dfy-stat-val">A medida</span>
+        <span class="dfy-stat-lbl">Personalización</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="dfy-trust-bar">
+  <div class="dfy-marquee">
+    <span>Fabricación propia</span><span>Materiales de primera</span><span>Envíos a todo el país</span><span>Espuma Soft Piero</span><span>Telas antimanchas</span><span>Cinchas italianas</span><span>Personalización total</span>
+    <span>Fabricación propia</span><span>Materiales de primera</span><span>Envíos a todo el país</span><span>Espuma Soft Piero</span><span>Telas antimanchas</span><span>Cinchas italianas</span><span>Personalización total</span>
+  </div>
+</div>
+
+<!-- BENEFITS -->
+<section class="dfy-benefits">
+  <div class="dfy-benefits-inner">
+    <div class="dfy-reveal dfy-intro">
+      <span class="dfy-label-dark">Excelencia Sufa</span>
+      <h2>¿Por qué Sufa?</h2>
+      <p>No es solo un mueble. Es el que vos elegiste, pieza por pieza.</p>
+    </div>
+    <div class="dfy-benefits-grid">
+      <div class="dfy-benefit-card dfy-reveal">
+        <svg class="dfy-benefit-icon" viewBox="0 0 24 24"><path d="M4 12h16M4 18h16M4 6h16"/></svg>
+        <h3>Variedad de medidas</h3>
+        <p>Fabricamos al centímetro exacto que necesita tu espacio.</p>
+      </div>
+      <div class="dfy-benefit-card dfy-reveal">
+        <svg class="dfy-benefit-icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/></svg>
+        <h3>Telas antimanchas</h3>
+        <p>+30 géneros con tratamiento antimanchas de alta resistencia.</p>
+      </div>
+      <div class="dfy-benefit-card dfy-reveal">
+        <svg class="dfy-benefit-icon" viewBox="0 0 24 24"><path d="M3 21h18M3 10h18M5 10V7a2 2 0 012-2h10a2 2 0 012 2v3"/></svg>
+        <h3>Fábrica propia</h3>
+        <p>Sin intermediarios. Controlamos cada etapa del proceso.</p>
+      </div>
+      <div class="dfy-benefit-card dfy-reveal">
+        <svg class="dfy-benefit-icon" viewBox="0 0 24 24"><path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-4.94-2.07c-1.212-1.92-1.907-4.187-1.907-6.601 0-4.756 2.717-8.875 6.726-10.893"/></svg>
+        <h3>Firmeza a elección</h3>
+        <p>Espuma Soft Piero 28 kg/m³ con suavidad a medida.</p>
+      </div>
+      <div class="dfy-benefit-card dfy-reveal">
+        <svg class="dfy-benefit-icon" viewBox="0 0 24 24"><path d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/><path d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10M13 16h3.586a1 1 0 00.707-.293l2.414-2.414a1 1 0 00.293-.707V11h-7v5z"/></svg>
+        <h3>Envíos a todo el país</h3>
+        <p>CABA, GBA e interior con transporte especializado.</p>
+      </div>
+      <div class="dfy-benefit-card dfy-reveal">
+        <svg class="dfy-benefit-icon" viewBox="0 0 24 24"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+        <h3>Asesoramiento real</h3>
+        <p>Hablás con alguien que conoce cada tela y cada detalle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+  <section class="galeria section-padding" id="galeria"><div class="container"><div class="section-header sr"><div class="section-label">Nuestros proyectos</div><h2>Cada sofá tiene una historia. Estas son algunas.</h2></div><div class="galeria-grid sr"><div class="galeria-item"><img src="img-curvo.jpeg" alt="Sofá curvo bouclé"><div class="galeria-caption">Sofá curvo en bouclé crema</div></div><div class="galeria-item"><img src="img-modular.jpeg" alt="Modular esquinero"><div class="galeria-caption">Modular esquinero en lino arena</div></div><div class="galeria-item"><img src="img-hero.jpeg" alt="Sofá con chaise"><div class="galeria-caption">Sofá con chaise — líneas orgánicas</div></div></div></div></section>
+
+  <section class="diferencial section-padding"><div class="container"><div class="diferencial-grid"><div class="sr"><div class="section-label">Nuestra diferencia</div><h2>No comprás un sofá de catálogo. Creás el tuyo.</h2><p class="diferencial-text">En Sufa cada pieza se diseña con vos. No hay stock ni medidas fijas. Vos decidís cada detalle y nosotros lo fabricamos con los mejores materiales.</p><ul class="diferencial-list"><li><span class="check">✓</span>Estructura de madera maciza con garantía</li><li><span class="check">✓</span>Cinchas elásticas italianas (no resortes)</li><li><span class="check">✓</span>Espuma Soft Piero de alta densidad (26-28 kg/m³)</li><li><span class="check">✓</span>Vellón siliconado importado</li><li><span class="check">✓</span>Patas de hierro o madera a elección</li><li><span class="check">✓</span>Fundas desmontables disponibles</li></ul></div><div class="diferencial-image sr sr-delay-2"><img src="img-modular.jpeg" alt="Detalle sofá modular Sufa"></div></div></div></section>
+
+  <section class="testimonios section-padding"><div class="container"><div class="section-header sr"><div class="section-label">Testimonios</div><h2>Lo que dicen quienes ya tienen su Sufa</h2></div><div class="testimonios-grid"><div class="testimonio-card sr sr-delay-1"><div class="testimonio-stars">★ ★ ★ ★ ★</div><blockquote>"Buscamos por todos lados y ningún sofá nos cerraba en medidas. Con Sufa lo hicimos exacto. La tela es increíble, tenemos dos perros y no se mancha."</blockquote><div class="testimonio-author"><div class="testimonio-avatar">MF</div><div><div class="testimonio-name">Mariana F.</div><div class="testimonio-detail">Esquinero 2.80m — Zona Norte</div></div></div></div><div class="testimonio-card sr sr-delay-2"><div class="testimonio-stars">★ ★ ★ ★ ★</div><blockquote>"El asesoramiento fue espectacular. Me ayudaron a elegir la tela, la firmeza, todo. Cuando llegó era exactamente lo que había imaginado."</blockquote><div class="testimonio-author"><div class="testimonio-avatar">SL</div><div><div class="testimonio-name">Sebastián L.</div><div class="testimonio-detail">Sofá 3 cuerpos — CABA</div></div></div></div><div class="testimonio-card sr sr-delay-3"><div class="testimonio-stars">★ ★ ★ ★ ★</div><blockquote>"Vivo en Córdoba y tenía miedo de comprar sin ver. Me mandaron muestras, me asesoraron por WhatsApp y el sofá llegó perfecto."</blockquote><div class="testimonio-author"><div class="testimonio-avatar">VR</div><div><div class="testimonio-name">Valentina R.</div><div class="testimonio-detail">Modular 4 cuerpos — Córdoba</div></div></div></div></div></div></section>
+
+  <section class="proceso section-padding"><div class="container"><div class="section-header sr"><div class="section-label">Cómo funciona</div><h2>De tu idea a tu living, en 4 pasos</h2></div><div class="proceso-grid"><svg class="proceso-line-svg" preserveAspectRatio="none"><line x1="12.5%" y1="1" x2="87.5%" y2="1"/></svg><div class="proceso-step sr sr-delay-1"><div class="proceso-number"><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="34"/></svg>1</div><h3>Completá el formulario</h3><p>6 preguntas rápidas</p></div><div class="proceso-step sr sr-delay-2"><div class="proceso-number"><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="34"/></svg>2</div><h3>Te asesoramos</h3><p>Por WhatsApp, personalizado</p></div><div class="proceso-step sr sr-delay-3"><div class="proceso-number"><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="34"/></svg>3</div><h3>Lo fabricamos</h3><p>40-55 días hábiles</p></div><div class="proceso-step sr sr-delay-4"><div class="proceso-number"><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="34"/></svg>4</div><h3>Te lo entregamos</h3><p>A tu puerta, donde estés</p></div></div></div></section>
+
+  <section class="cta-banner"><h2>¿Listo para diseñar tu sofá?</h2><p>Completá el formulario y te asesoramos sin compromiso. Es gratis y rápido.</p><a href="#formulario" class="btn-primary-light">Empezar ahora</a></section>
+
+  <section class="formulario-section section-padding" id="formulario"><div class="container"><div class="formulario-wrapper">
+    <div class="formulario-info sr"><div class="section-label">Asesoramiento</div><h2>Contanos qué estás buscando</h2><p>Completá estas preguntas rápidas y un asesor de Sufa te contacta por WhatsApp para ayudarte a definir tu sofá ideal.</p><div class="info-items"><div class="info-item"><div class="info-icon">⏱️</div><div><h4>Respuesta en menos de 24hs</h4><p>Te contactamos por WhatsApp.</p></div></div><div class="info-item"><div class="info-icon">💰</div><div><h4>Sin compromiso</h4><p>El asesoramiento es totalmente gratuito.</p></div></div><div class="info-item"><div class="info-icon">🎯</div><div><h4>Presupuesto personalizado</h4><p>Cotización según tus medidas y tela.</p></div></div></div></div>
+    <div class="formulario-container sr sr-delay-2">
+      <div class="form-header" id="formHeader"><h3>Diseñá tu sofá ideal</h3><p>Respondé estas preguntas y te asesoramos por WhatsApp</p></div>
+    <div class="progress-bar" id="progressBar">
+      <div class="progress-dot active" data-step="1"></div><div class="progress-dot" data-step="2"></div><div class="progress-dot" data-step="3"></div><div class="progress-dot" data-step="4"></div><div class="progress-dot" data-step="5"></div><div class="progress-dot" data-step="6"></div>
+    </div>
+    <form id="sufaForm" novalidate>
+      <!-- PASO 1 -->
+      <div class="form-step active" data-step="1">
+        <div class="step-ind">Paso 1 de 6</div>
+        <h3>¿Cómo te llamás?</h3>
+        <p class="step-desc">Para que el asesor te contacte de forma personalizada.</p>
+        <input type="text" class="form-input" id="nombre" placeholder="Tu nombre" autocomplete="given-name" required>
+        <div class="form-nav"><div></div><button type="button" class="btn-next" onclick="nextStep(2)">Siguiente</button></div>
+      </div>
+      <!-- PASO 2 -->
+      <div class="form-step" data-step="2">
+        <div class="step-ind">Paso 2 de 6</div>
+        <h3>¿Tu número de WhatsApp?</h3>
+        <p class="step-desc">Te contactamos por ahí. No spam, solo asesoramiento.</p>
+        <input type="tel" class="form-input" id="whatsapp" placeholder="Ej: 1155443322" autocomplete="tel" required>
+        <p class="input-hint">Con código de área, sin 15</p>
+        <div class="form-nav"><button type="button" class="btn-back" onclick="prevStep(1)">Volver</button><button type="button" class="btn-next" onclick="nextStep(3)">Siguiente</button></div>
+      </div>
+      <!-- PASO 3: Diseño -->
+      <div class="form-step" data-step="3">
+        <div class="step-ind">Paso 3 de 6</div>
+        <h3>¿Qué diseño te gusta?</h3>
+        <p class="step-desc">Elegí el que más te atraiga. Después lo ajustamos juntos.</p>
+        <div class="design-grid" id="designGrid">
+          <div class="design-card" data-design="Wall" onclick="selectDesign(this)"><img src="design-thumbs/wall.jpg" alt="Wall"><div class="design-info"><h4>Wall</h4></div></div>
+          <div class="design-card" data-design="Moel" onclick="selectDesign(this)"><img src="design-thumbs/moel.jpg" alt="Moel"><div class="design-info"><h4>Moel</h4></div></div>
+          <div class="design-card" data-design="Mare" onclick="selectDesign(this)"><img src="design-thumbs/mare.jpg" alt="Mare"><div class="design-info"><h4>Mare</h4></div></div>
+          <div class="design-card" data-design="Sofia" onclick="selectDesign(this)"><img src="design-thumbs/sofia.jpg" alt="Sofia"><div class="design-info"><h4>Sofia</h4></div></div>
+          <div class="design-card" data-design="Lounge" onclick="selectDesign(this)"><img src="design-thumbs/lounge.jpg" alt="Lounge"><div class="design-info"><h4>Lounge</h4></div></div>
+          <div class="design-card" data-design="Muse" onclick="selectDesign(this)"><img src="design-thumbs/muse.jpg" alt="Muse"><div class="design-info"><h4>Muse</h4></div></div>
+          <div class="design-card" data-design="Lario" onclick="selectDesign(this)"><img src="design-thumbs/lario.jpg" alt="Lario"><div class="design-info"><h4>Lario</h4></div></div>
+          <div class="design-card" data-design="Wave" onclick="selectDesign(this)"><img src="design-thumbs/wave.jpg" alt="Wave"><div class="design-info"><h4>Wave</h4></div></div>
+          <div class="design-card" data-design="Milia" onclick="selectDesign(this)"><img src="design-thumbs/milia.jpg" alt="Milia"><div class="design-info"><h4>Milia</h4></div></div>
+          <div class="design-card" data-design="Mondrian" onclick="selectDesign(this)"><img src="design-thumbs/mondrian.jpg" alt="Mondrian"><div class="design-info"><h4>Mondrian</h4></div></div>
+          <div class="design-card" data-design="Quadrum" onclick="selectDesign(this)"><img src="design-thumbs/quadrum.jpg" alt="Quadrum"><div class="design-info"><h4>Quadrum</h4></div></div>
+          <div class="design-card" data-design="Tribeca" onclick="selectDesign(this)"><img src="design-thumbs/tribeca.jpg" alt="Tribeca"><div class="design-info"><h4>Tribeca</h4></div></div>
+          <div class="design-card" data-design="Serenia" onclick="selectDesign(this)"><img src="design-thumbs/serenia.jpg" alt="Serenia"><div class="design-info"><h4>Serenia</h4></div></div>
+          <div class="design-card" data-design="Ross" onclick="selectDesign(this)"><img src="design-thumbs/ross.jpg" alt="Ross"><div class="design-info"><h4>Ross</h4></div></div>
+          <div class="design-card" data-design="Lena" onclick="selectDesign(this)"><img src="design-thumbs/lena.jpg" alt="Lena"><div class="design-info"><h4>Lena</h4></div></div>
+          <div class="design-card no-photo" data-design="No estoy seguro/a" onclick="selectDesign(this)"><div class="design-info"><h4>No estoy seguro/a</h4><span>Quiero asesoramiento</span></div></div>
+        </div>
+        <div class="form-nav"><button type="button" class="btn-back" onclick="prevStep(2)">Volver</button><button type="button" class="btn-next" onclick="nextStep(4)" id="btnDesign" disabled>Siguiente</button></div>
+      </div>
+      <!-- PASO 4: Medida -->
+      <div class="form-step" data-step="4">
+        <div class="step-ind">Paso 4 de 6</div>
+        <h3>¿Qué medida necesitás?</h3>
+        <p class="step-desc" id="medidaDesc">Seleccioná la configuración para tu espacio.</p>
+        <div class="options-grid" id="medidasContainer" data-field="medida"></div>
+        <div class="form-nav"><button type="button" class="btn-back" onclick="prevStep(3)">Volver</button><button type="button" class="btn-next" onclick="nextStep(5)" id="btnMedida" disabled>Siguiente</button></div>
+      </div>
+      <!-- PASO 5: Tela -->
+      <div class="form-step" data-step="5">
+        <div class="step-ind">Paso 5 de 6</div>
+        <h3>¿Tenés alguna idea sobre la tela?</h3>
+        <p class="step-desc">Trabajamos con linos, panas, bouclés, chenilles y más. Todas con tratamiento <strong>antimanchas</strong>.</p>
+        <div class="options-grid" data-field="tela">
+          <button type="button" class="option-btn" data-value="" onclick="selectTelaIdea(this)"><span class="option-label">Ya tengo una idea</span></button>
+          <button type="button" class="option-btn" data-value="Prefiero asesoramiento" onclick="selectOption(this)"><span class="option-label">Prefiero que me asesoren</span></button>
+        </div>
+        <input type="text" class="form-input" id="telaInput" placeholder="¿Qué tipo de tela? Ej: bouclé, pana, lino..." style="display:none;margin-top:.8rem" oninput="formData.tela=this.value">
+        <div class="form-nav"><button type="button" class="btn-back" onclick="prevStep(4)">Volver</button><button type="button" class="btn-next" onclick="nextStep(6)" id="btnTela" disabled>Siguiente</button></div>
+      </div>
+      <!-- PASO 6: Presupuesto -->
+      <div class="form-step" data-step="6">
+        <div class="step-ind">Paso 6 de 6</div>
+        <h3>Sobre la inversión</h3>
+        <div class="presupuesto-box">
+          <p>Los presupuestos de nuestros sofás inician en</p>
+          <div class="monto">$1.000.000</div>
+        </div>
+        <p class="step-desc">¿Estarías dispuesto/a a realizar esta inversión?</p>
+        <div class="options-grid" data-field="presupuesto">
+          <button type="button" class="option-btn" data-value="Sí, mi presupuesto es mayor" onclick="selectOption(this)"><span class="option-label">Sí, mi presupuesto es mayor</span></button>
+          <button type="button" class="option-btn" data-value="Sí" onclick="selectOption(this)"><span class="option-label">Sí</span></button>
+          <button type="button" class="option-btn" data-value="No tengo ese presupuesto" onclick="selectOption(this)"><span class="option-label">No tengo ese presupuesto</span></button>
+        </div>
+        <div class="form-nav"><button type="button" class="btn-back" onclick="prevStep(5)">Volver</button><button type="submit" class="btn-submit" id="btnEnviar" disabled>Enviar consulta</button></div>
+      </div>
+    </form>
+    <div class="loading-spinner" id="spinner"></div>
+    <!-- RESULTADO: CALIFICADO -->
+    <div class="resultado" id="resultadoCalificado">
+      <div class="resultado-icon">✦</div>
+      <h3>¡Genial! Tu proyecto nos encanta</h3>
+      <p>Un asesor de Sufa te va a contactar por WhatsApp para definir los detalles. Si querés avanzar más rápido:</p>
+      <a href="#" id="waLink" class="btn-whatsapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Escribinos por WhatsApp</a>
+
+    </div>
+    <!-- RESULTADO: NO CALIFICADO -->
+    <div class="resultado" id="resultadoNoCalificado">
+      <div class="resultado-icon">✦</div>
+      <h3>¡Gracias por tu consulta!</h3>
+      <p>Te invitamos a conocer nuestros diseños y rangos de precios:</p>
+      <a href="https://sufa.com.ar" target="_blank" class="btn-tienda" style="border-color:var(--negro);background:var(--negro);color:var(--blanco)">Conocé nuestros diseños y precios</a>
+
+    </div>
+
+    </div>
+  </div></div></section>
+
+  <section class="faq section-padding"><div class="container"><div class="section-header sr"><div class="section-label">Preguntas frecuentes</div><h2>Todo lo que necesitás saber</h2></div><div class="faq-list"><div class="faq-item sr"><button class="faq-question">¿Cuánto tarda la fabricación?<span class="plus">+</span></button><div class="faq-answer"><p>El plazo estimado es de 40 a 55 días hábiles desde que confirmás tu pedido y realizás la seña.</p></div></div><div class="faq-item sr"><button class="faq-question">¿Hacen envíos al interior del país?<span class="plus">+</span></button><div class="faq-answer"><p>Sí, enviamos a todo el país a través de transporte especializado en muebles.</p></div></div><div class="faq-item sr"><button class="faq-question">¿Puedo elegir cualquier medida?<span class="plus">+</span></button><div class="faq-answer"><p>Sí, fabricamos a medida. Vos definís el ancho, la profundidad y la altura.</p></div></div><div class="faq-item sr"><button class="faq-question">¿Cómo es la forma de pago?<span class="plus">+</span></button><div class="faq-answer"><p>Se abona un 70% de seña para iniciar la producción. El 30% restante se abona cuando tu sofá entra en orden de producción.</p></div></div><div class="faq-item sr"><button class="faq-question">¿Puedo ver las telas antes de decidir?<span class="plus">+</span></button><div class="faq-answer"><p>Te enviamos muestras de tela a tu domicilio. También podés visitarnos en nuestra fábrica en Tapiales con cita previa.</p></div></div><div class="faq-item sr"><button class="faq-question">¿Tienen garantía?<span class="plus">+</span></button><div class="faq-answer"><p>Sí, todos nuestros muebles tienen garantía por defectos de fabricación.</p></div></div></div></div></section>
+
+  <footer><div class="footer-inner"><div class="footer-brand"><div class="nav-logo"><div class="nav-logo-circle" style="background:var(--gris-oscuro)"><span style="color:var(--blanco)">sufa</span></div><span class="nav-brand" style="color:var(--lino)">Sufa Muebles</span></div><p>Sofás y sillones a medida con fabricación propia. Desde Buenos Aires para todo el país.</p></div><div class="footer-col"><h4>Navegación</h4><ul><li><a href="#galeria">Proyectos</a></li><li><a href="#formulario">Asesoramiento</a></li><li><a href="https://sufa.com.ar" target="_blank">Tienda online</a></li></ul></div><div class="footer-col"><h4>Descargas</h4><ul><li><a href="catalogo-sofas.pdf" target="_blank">Catálogo de Sofás</a></li><li><a href="catalogo-telas.pdf" target="_blank">Catálogo de Telas</a></li><li><a href="https://instagram.com/sufamuebles" target="_blank">Instagram</a></li></ul></div></div><div class="footer-bottom"><p>© 2026 Sufa Muebles. Fabricación propia en Tapiales, Buenos Aires.</p></div></footer>
+
+  <script>
+    window.addEventListener('scroll',function(){document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>80)});
+    var observer=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.sr').forEach(function(el){observer.observe(el)});
+    document.querySelectorAll('.faq-question').forEach(function(btn){btn.addEventListener('click',function(){var item=btn.parentElement;var wasOpen=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open')});if(!wasOpen)item.classList.add('open')})});
+
+    const WHATSAPP_NUMBER='5411XXXXXXXX';
+const DESIGNS={"Wall":{"tipo":"Modular","medidas":["2 módulos — 2 x 1m","2 módulos chaise — 2 x 1.60m","3 módulos — 2.75 x 1m","2 módulos asimétrico — 2.25 x 1m","3 módulos + asimétrico — 2.75 x 2.25m","3 módulos chaise — 2.75 x 1.60m","3 módulos asimétrico — 3 x 1m","5 módulos U — 3.50 x 2.25 x 1.60m","Puff — 0.75 x 0.75m"]},"Moel":{"tipo":"Modular","medidas":["2 módulos — 2 x 1m","2 módulos asimétrico — 2.25 x 1m","3 módulos — 2.80 x 1m","3 módulos asimétrico — 3 x 1m","3 módulos + asimétrico — 2.80 x 2.25m","4 módulos L — 2.80 x 1.80m","2 módulos asimétrico + puff — 2.25 x 1.80m","3 módulos + puff — 2.80 x 1.80m"]},"Mare":{"tipo":"Con brazos","medidas":["2 módulos — 2 x 1m","2 módulos — 2.40 x 1m","3 módulos — 2.80 x 1m","3 módulos — 3.20 x 1m","2 módulos chaise — 2.40 x 1.60m","3 módulos chaise — 2.80 x 1.60m","3 módulos chaise — 3.20 x 1.60m","Puff — 1 x 0.60m"]},"Sofia":{"tipo":"Curvo","medidas":["2 módulos — 2 x 1m","3 módulos — 2.80 x 1m","3 módulos chaise — 2.80 x 1.60m","3 módulos asimétrico — 3.30 x 1m","2 módulos asimétrico — 2.50 x 1m","Puff — 1 x 0.60m"]},"Lounge":{"tipo":"Relajado","medidas":["2 módulos — 2 x 1m","2 módulos chaise — 2 x 1.80m","2 módulos chaise + puff — 2.50 x 1.80m","2 módulos + puff — 2.50 x 1m"]},"Muse":{"tipo":"Curvo","medidas":["2 módulos — 2 x 1m","3 módulos — 2.70 x 1m","4 módulos chaise — 3.40 x 1m","4 módulos L — 2.70 x 2m","5 módulos L — 2.70 x 2.70m","Puff — 1 x 0.60m"]},"Lario":{"tipo":"Contemporáneo","medidas":["2 módulos — 2.40 x 1m","2 módulos chaise — 2.40 x 1.60m","2 módulos chaise + puff — 2.40 x 1.60m"]},"Wave":{"tipo":"Con almohadas","medidas":["2 módulos — 2 x 1m","3 módulos — 2.80 x 1m","5 módulos — 2.80 x 2.80m","4 módulos — 2.80 x 1.80m","Puff — 0.80 x 1m"]},"Milia":{"tipo":"Clásico","medidas":["Lineal — 2 x 0.90m","Lineal — 2.20 x 0.90m","Lineal — 2.40 x 0.90m","Lineal — 2.80 x 0.90m","Lineal — 3 x 0.90m","Esquinero — 2.40 x 1.60m","Esquinero — 2.80 x 1.80m","Esquinero — 3 x 1.80m","Big L — 3 x 3m"]},"Mondrian":{"tipo":"Con patas","medidas":["Lineal — 2 x 0.90m","Lineal — 2.20 x 0.90m","Lineal — 2.40 x 0.90m","Lineal — 2.80 x 0.90m","Lineal — 3 x 0.90m","Esquinero — 2.40 x 1.60m","Esquinero — 2.80 x 1.80m","Esquinero — 3 x 1.80m","Big L — 3 x 3m"]},"Quadrum":{"tipo":"Comfy","medidas":["2 módulos — 2.50 x 1.20m","2 módulos — 2.50 x 1.60m","2 módulos — 2.50 x 1.80m","2 módulos — 3.50 x 1.80m"]},"Tribeca":{"tipo":"Funda removible","medidas":["2 módulos — 2 x 1m","3 módulos — 2.90 x 1m","4 módulos L — 2.90 x 2m","5 módulos L — 2.90 x 2.90m","4 módulos U — 3.80 x 1.80m","Puff — 0.80 x 1m"]},"Serenia":{"tipo":"Funda removible","medidas":["2 módulos — 2 x 1m","3 módulos — 2.90 x 1m","3 módulos chaise — 2.90 x 2m","5 módulos L — 2.90 x 2.90m","4 módulos U — 3.80 x 1.80m","Puff — 0.80 x 1m"]},"Ross":{"tipo":"Funda removible","medidas":["2 módulos — 2 x 1m","3 módulos — 3 x 1m","Puff — 1 x 0.80m","Sillón individual"]},"Lena":{"tipo":"Sofá cama","medidas":["Cama 2 plazas — 2.30 x 1m"]}};
+const formData={nombre:'',whatsapp:'',diseno:'',medida:'',tela:'',presupuesto:''};
+let currentStep=1;
+
+function showStep(s){document.querySelectorAll('.form-step').forEach(x=>x.classList.remove('active'));document.querySelector('.form-step[data-step="'+s+'"]').classList.add('active');document.querySelectorAll('.progress-dot').forEach(d=>{d.classList.toggle('active',parseInt(d.dataset.step)<=s)});currentStep=s}
+function nextStep(s){if(currentStep===1){const v=document.getElementById('nombre').value.trim();if(!v){document.getElementById('nombre').focus();return}formData.nombre=v}if(currentStep===2){const v=document.getElementById('whatsapp').value.trim();if(!v||v.length<8){document.getElementById('whatsapp').focus();return}formData.whatsapp=v}if(currentStep===5){const ti=document.getElementById('telaInput');if(ti.style.display!=='none'&&ti.value.trim()){formData.tela=ti.value.trim()}}if(s===4)buildMedidas();showStep(s)}
+function prevStep(s){showStep(s)}
+function selectDesign(c){document.querySelectorAll('.design-card').forEach(x=>x.classList.remove('selected'));c.classList.add('selected');formData.diseno=c.dataset.design;document.getElementById('btnDesign').disabled=false}
+function buildMedidas(){const ct=document.getElementById('medidasContainer');const ds=document.getElementById('medidaDesc');ct.innerHTML='';formData.medida='';document.getElementById('btnMedida').disabled=true;if(formData.diseno==='No estoy seguro/a'){ds.textContent='No te preocupes, el asesor te ayuda. ¿Tenés una idea del tamaño?';['Chico (hasta 2m)','Mediano (2m a 2.80m)','Grande (más de 2.80m)','No estoy seguro/a'].forEach(o=>{const b=document.createElement('button');b.type='button';b.className='option-btn';b.dataset.value=o;b.innerHTML='<span class="option-label">'+o+'</span>';b.onclick=function(){selectMedida(this)};ct.appendChild(b)})}else{const d=DESIGNS[formData.diseno];ds.textContent='Medidas del modelo '+formData.diseno+':';d.medidas.forEach(m=>{const b=document.createElement('button');b.type='button';b.className='option-btn';b.dataset.value=m;b.innerHTML='<span class="option-label">'+m+'</span>';b.onclick=function(){selectMedida(this)};ct.appendChild(b)});const b=document.createElement('button');b.type='button';b.className='option-btn';b.dataset.value='Otra medida (consultar)';b.innerHTML='<span class="option-label">Otra medida (consultar con asesor)</span>';b.onclick=function(){selectMedida(this)};ct.appendChild(b)}}
+function selectMedida(b){b.closest('.options-grid').querySelectorAll('.option-btn').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');formData.medida=b.dataset.value;document.getElementById('btnMedida').disabled=false}
+function selectOption(b){const g=b.closest('.options-grid');const f=g.dataset.field;g.querySelectorAll('.option-btn').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');formData[f]=b.dataset.value;const n=b.closest('.form-step').querySelector('.btn-next,.btn-submit');if(n)n.disabled=false;if(f==='tela'){document.getElementById('telaInput').style.display='none'}}
+function selectTelaIdea(b){const g=b.closest('.options-grid');g.querySelectorAll('.option-btn').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');document.getElementById('telaInput').style.display='block';document.getElementById('telaInput').focus();document.getElementById('btnTela').disabled=false;formData.tela='(por definir)'}
+
+document.getElementById('sufaForm').addEventListener('submit',function(e){e.preventDefault();if(!formData.presupuesto)return;document.getElementById('sufaForm').style.display='none';document.getElementById('progressBar').style.display='none';document.getElementById('formHeader').style.display='none';var cal=formData.presupuesto==='Sí'||formData.presupuesto==='Sí, mi presupuesto es mayor';fetch('procesar.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...formData,calificado:cal})}).then(function(r){return r.json()}).then(function(res){showResult(res.calificado)}).catch(function(){showResult(cal)})});
+
+function showResult(cal){const dt=formData.diseno!=='No estoy seguro/a'?formData.diseno+' ('+formData.medida+')':'un sofá a medida';const msg=encodeURIComponent('¡Hola! Soy '+formData.nombre+'. Completé el formulario. Me interesa: '+dt+'. Tela: '+formData.tela+'. ¡Quedo a la espera!');if(cal){document.getElementById('waLink').href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+msg;document.getElementById('resultadoCalificado').classList.add('active')}else{document.getElementById('waLinkNo').href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('¡Hola! Soy '+formData.nombre+'. Completé el formulario y quiero asesoramiento.');document.getElementById('resultadoNoCalificado').classList.add('active')}}
+
+document.querySelectorAll('.form-input').forEach(i=>{i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();nextStep(parseInt(i.closest('.form-step').dataset.step)+1)}})});
+
+// ═══ DRAFTLY HERO SCROLL-SYNC ═══
+const TOTAL_FRAMES = 250;
+const LERP_SPEED = 0.1;
+const dfyImages = [];
+let dfyCurrentFrame = 0;
+let dfyTargetFrame = 0;
+let dfyIsLoaded = false;
+const dfyCanvas = document.getElementById('bgCanvas');
+const dfyCtx = dfyCanvas ? dfyCanvas.getContext('2d') : null;
+
+function dfyGetFramePath(i){return `frames/${String(i+1).padStart(3,'0')}.jpg`}
+function dfyPreloadImages(){
+  let loaded=0;
+  for(let i=0;i<TOTAL_FRAMES;i++){
+    const img=new Image();
+    img.src=dfyGetFramePath(i);
+    img.onload=()=>{loaded++;if(loaded===TOTAL_FRAMES){dfyIsLoaded=true;dfyRenderFrame(0)}};
+    img.onerror=()=>{};
+    dfyImages[i]=img;
+  }
+}
+function dfyRenderFrame(i){
+  if(!dfyImages[i]||!dfyCtx)return;
+  const img=dfyImages[i];
+  if(!img.complete||!img.naturalWidth)return;
+  const cw=dfyCanvas.width,ch=dfyCanvas.height,iw=img.width,ih=img.height;
+  const scale=Math.max(cw/iw,ch/ih);
+  const nw=iw*scale,nh=ih*scale;
+  dfyCtx.drawImage(img,(cw-nw)/2,(ch-nh)/2,nw,nh);
+}
+function dfyResizeCanvas(){
+  if(!dfyCanvas)return;
+  dfyCanvas.width=window.innerWidth;
+  dfyCanvas.height=window.innerHeight;
+  if(dfyIsLoaded)dfyRenderFrame(Math.round(dfyCurrentFrame));
+}
+if(dfyCanvas){
+  window.addEventListener('resize',dfyResizeCanvas);
+  dfyResizeCanvas();
+  dfyPreloadImages();
+}
+function dfyAnimate(){
+  const scrollY=window.scrollY;
+  const heroTrigger=document.getElementById('hero-trigger');
+  if(heroTrigger){
+    const heroHeight=heroTrigger.offsetHeight;
+    const progress=Math.min(scrollY/heroHeight,1);
+    dfyTargetFrame=progress*(TOTAL_FRAMES-1);
+    dfyCurrentFrame+=(dfyTargetFrame-dfyCurrentFrame)*LERP_SPEED;
+    if(dfyIsLoaded)dfyRenderFrame(Math.round(dfyCurrentFrame));
+    const heroOverlay=document.getElementById('heroOverlay');
+    if(heroOverlay){
+      const heroOpacity=1-(progress*1.5);
+      heroOverlay.style.opacity=Math.max(0,heroOpacity);
+      heroOverlay.style.transform=`translateY(${progress*-100}px)`;
+    }
+  }
+  requestAnimationFrame(dfyAnimate);
+}
+requestAnimationFrame(dfyAnimate);
+
+// Draftly reveal observer
+const dfyRevealObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add('is-visible')}
+  });
+},{threshold:0.1});
+document.querySelectorAll('.dfy-reveal').forEach(el=>dfyRevealObserver.observe(el));
+
+
+// ═══ EFFECT 3: 3D TILT ON BENEFIT CARDS ═══
+document.querySelectorAll('.dfy-benefit-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = ((y - centerY) / centerY) * -8;
+    const rotateY = ((x - centerX) / centerX) * 8;
+    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+  });
+});
+
+// ═══ EFFECT 1+2: SCROLL OBSERVER for diferencial and proceso ═══
+const effectObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+    }
+  });
+}, { threshold: 0.2 });
+
+// Observe elements that need the new effects
+document.querySelectorAll('.diferencial-image, .diferencial-list, .proceso-grid, .proceso-step').forEach(el => {
+  effectObserver.observe(el);
+});
+
+  </script>
+</body>
+</html>
